@@ -64,4 +64,4 @@ Run the tests with `pip install pytest && pytest -q`.
 
 ## Author
 
-Marri Karthik: [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/)
+Marri Karthik: [GitHub]([https://github.com/](https://github.com/MarriKarthik)) · [LinkedIn](www.linkedin.com/in/marri-karthik)
