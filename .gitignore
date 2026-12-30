@@ -7,3 +7,5 @@ venv/
 .DS_Store
 
 data/*.db
+
+.pytest_cache/
