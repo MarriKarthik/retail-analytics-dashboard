@@ -66,11 +66,28 @@ def inr(x: float) -> str:
 
 # ---------- Analytics helpers ----------
 def monthly_summary(df: pd.DataFrame) -> pd.DataFrame:
-    m = (df.assign(month=df["order_date"].dt.to_period("M").dt.to_timestamp())
-           .groupby("month")
-           .agg(revenue=("revenue", "sum"), profit=("profit", "sum"), orders=("order_id", "nunique"))
-           .reset_index())
-    return m
+    m = (
+        df.assign(
+            month=df["order_date"].dt.to_period("M").dt.to_timestamp()
+        )
+        .groupby("month")
+        .agg(
+            revenue=("revenue", "sum"),
+            profit=("profit", "sum"),
+            orders=("order_id", "nunique")
+        )
+    )
+
+    all_months = pd.date_range(
+        start=m.index.min(),
+        end=m.index.max(),
+        freq="MS"
+    )
+
+    m = m.reindex(all_months, fill_value=0)
+    m.index.name = "month"
+
+    return m.reset_index()
 
 
 def rfm_table(df: pd.DataFrame) -> pd.DataFrame:
